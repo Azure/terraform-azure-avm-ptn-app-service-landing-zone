@@ -5349,7 +5349,7 @@ Version: 0.4.1
 
 Source: Azure/avm-res-web-hostingenvironment/azurerm
 
-Version: 2.0.1
+Version: 2.1.0
 
 ### <a name="module_app_service_plan"></a> [app\_service\_plan](#module\_app\_service\_plan)
 
@@ -5403,7 +5403,7 @@ Version: 0.5.1
 
 Source: Azure/avm-res-managedidentity-userassignedidentity/azurerm
 
-Version: 0.4.0
+Version: 0.6.0
 
 ### <a name="module_naming"></a> [naming](#module\_naming)
 
@@ -5415,55 +5415,55 @@ Version:
 
 Source: Azure/avm-res-network-privatednszone/azurerm
 
-Version: 0.5.0
+Version: 0.6.0
 
 ### <a name="module_private_dns_zone_container_registry"></a> [private\_dns\_zone\_container\_registry](#module\_private\_dns\_zone\_container\_registry)
 
 Source: Azure/avm-res-network-privatednszone/azurerm
 
-Version: 0.5.0
+Version: 0.6.0
 
 ### <a name="module_private_dns_zone_key_vault"></a> [private\_dns\_zone\_key\_vault](#module\_private\_dns\_zone\_key\_vault)
 
 Source: Azure/avm-res-network-privatednszone/azurerm
 
-Version: 0.5.0
+Version: 0.6.0
 
 ### <a name="module_private_dns_zone_monitor"></a> [private\_dns\_zone\_monitor](#module\_private\_dns\_zone\_monitor)
 
 Source: Azure/avm-res-network-privatednszone/azurerm
 
-Version: 0.5.0
+Version: 0.6.0
 
 ### <a name="module_private_dns_zone_ods"></a> [private\_dns\_zone\_ods](#module\_private\_dns\_zone\_ods)
 
 Source: Azure/avm-res-network-privatednszone/azurerm
 
-Version: 0.5.0
+Version: 0.6.0
 
 ### <a name="module_private_dns_zone_oms"></a> [private\_dns\_zone\_oms](#module\_private\_dns\_zone\_oms)
 
 Source: Azure/avm-res-network-privatednszone/azurerm
 
-Version: 0.5.0
+Version: 0.6.0
 
 ### <a name="module_private_dns_zone_storage_blob"></a> [private\_dns\_zone\_storage\_blob](#module\_private\_dns\_zone\_storage\_blob)
 
 Source: Azure/avm-res-network-privatednszone/azurerm
 
-Version: 0.5.0
+Version: 0.6.0
 
 ### <a name="module_private_dns_zone_storage_file"></a> [private\_dns\_zone\_storage\_file](#module\_private\_dns\_zone\_storage\_file)
 
 Source: Azure/avm-res-network-privatednszone/azurerm
 
-Version: 0.5.0
+Version: 0.6.0
 
 ### <a name="module_private_dns_zone_web"></a> [private\_dns\_zone\_web](#module\_private\_dns\_zone\_web)
 
 Source: Azure/avm-res-network-privatednszone/azurerm
 
-Version: 0.5.0
+Version: 0.6.0
 
 ### <a name="module_storage_account"></a> [storage\_account](#module\_storage\_account)
 
@@ -5487,13 +5487,13 @@ Version: 0.21.8
 
 Source: Azure/avm-res-managedidentity-userassignedidentity/azurerm
 
-Version: 0.4.0
+Version: 0.6.0
 
 ### <a name="module_web_app_slot_managed_identity"></a> [web\_app\_slot\_managed\_identity](#module\_web\_app\_slot\_managed\_identity)
 
 Source: Azure/avm-res-managedidentity-userassignedidentity/azurerm
 
-Version: 0.4.0
+Version: 0.6.0
 
 <!-- markdownlint-disable-next-line MD041 -->
 ## Data Collection
