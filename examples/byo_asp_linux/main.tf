@@ -110,11 +110,12 @@ module "app_service_plan" {
 # Private DNS Zone
 module "private_dns_zone_web" {
   source  = "Azure/avm-res-network-privatednszone/azurerm"
-  version = "0.5.0"
+  version = "0.6.0"
 
   domain_name      = "privatelink.azurewebsites.net"
   parent_id        = module.resource_group.resource_id
   enable_telemetry = var.enable_telemetry
+  location         = module.resource_group.location
   virtual_network_links = {
     vnet_link = {
       name               = "vnet-link"
