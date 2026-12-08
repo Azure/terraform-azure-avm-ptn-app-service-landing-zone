@@ -5373,7 +5373,7 @@ Version: 0.3.0
 
 Source: Azure/avm-res-network-bastionhost/azurerm
 
-Version: 0.9.0
+Version: 0.10.0
 
 ### <a name="module_container_registry"></a> [container\_registry](#module\_container\_registry)
 
