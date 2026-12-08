@@ -93,29 +93,29 @@ module "hub_virtual_network" {
 # Public IP for firewall traffic
 module "firewall_public_ip" {
   source  = "Azure/avm-res-network-publicipaddress/azurerm"
-  version = "0.2.1"
+  version = "0.3.0"
 
-  location            = module.resource_group.location
-  name                = "pip-fw-${module.naming.public_ip.name_unique}"
-  resource_group_name = module.resource_group.name
-  allocation_method   = "Static"
-  enable_telemetry    = var.enable_telemetry
-  sku                 = "Standard"
-  zones               = ["1", "2", "3"]
+  location          = module.resource_group.location
+  name              = "pip-fw-${module.naming.public_ip.name_unique}"
+  parent_id         = module.resource_group.resource_id
+  allocation_method = "Static"
+  enable_telemetry  = var.enable_telemetry
+  sku               = "Standard"
+  zones             = ["1", "2", "3"]
 }
 
 # Public IP for firewall management traffic (required for Basic SKU)
 module "firewall_management_public_ip" {
   source  = "Azure/avm-res-network-publicipaddress/azurerm"
-  version = "0.2.1"
+  version = "0.3.0"
 
-  location            = module.resource_group.location
-  name                = "pip-fw-mgmt-${module.naming.public_ip.name_unique}"
-  resource_group_name = module.resource_group.name
-  allocation_method   = "Static"
-  enable_telemetry    = var.enable_telemetry
-  sku                 = "Standard"
-  zones               = ["1", "2", "3"]
+  location          = module.resource_group.location
+  name              = "pip-fw-mgmt-${module.naming.public_ip.name_unique}"
+  parent_id         = module.resource_group.resource_id
+  allocation_method = "Static"
+  enable_telemetry  = var.enable_telemetry
+  sku               = "Standard"
+  zones             = ["1", "2", "3"]
 }
 
 # Firewall Policy (Basic SKU)
