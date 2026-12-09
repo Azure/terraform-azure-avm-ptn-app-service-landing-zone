@@ -121,19 +121,19 @@ module "firewall_management_public_ip" {
 # Firewall Policy (Basic SKU)
 module "firewall_policy" {
   source  = "Azure/avm-res-network-firewallpolicy/azurerm"
-  version = "0.3.4"
+  version = "0.4.0"
 
   location            = module.resource_group.location
   name                = "fwpol-${module.naming.firewall.name_unique}"
-  resource_group_name = module.resource_group.name
   enable_telemetry    = var.enable_telemetry
   firewall_policy_sku = "Basic"
+  resource_group_name = module.resource_group.name
 }
 
 # Azure Firewall (Basic SKU)
 module "firewall" {
   source  = "Azure/avm-res-network-azurefirewall/azurerm"
-  version = "0.4.0"
+  version = "0.5.0"
 
   firewall_sku_name   = "AZFW_VNet"
   firewall_sku_tier   = "Basic"
