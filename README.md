@@ -5343,7 +5343,7 @@ The following Modules are called:
 
 Source: Azure/avm-res-network-routetable/azurerm
 
-Version: 0.4.1
+Version: 0.6.0
 
 ### <a name="module_app_service_environment"></a> [app\_service\_environment](#module\_app\_service\_environment)
 
