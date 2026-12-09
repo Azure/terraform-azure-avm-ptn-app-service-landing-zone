@@ -5385,7 +5385,7 @@ Version: 0.5.1
 
 Source: Azure/avm-res-cdn-profile/azurerm
 
-Version: 0.1.9
+Version: 0.3.0
 
 ### <a name="module_key_vault"></a> [key\_vault](#module\_key\_vault)
 
