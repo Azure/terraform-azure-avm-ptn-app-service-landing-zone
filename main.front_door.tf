@@ -6,9 +6,6 @@ module "front_door" {
   location            = var.location
   name                = coalesce(var.front_door_name, module.naming.resource_names.front_door)
   resource_group_name = local.resource_group_name
-  # CDN resources
-  cdn_endpoint_custom_domains = var.front_door_cdn_endpoint_custom_domains
-  cdn_endpoints               = var.front_door_cdn_endpoints
   # Management
   diagnostic_settings = var.alz_platform_landing_zone_diagnostic_settings_mode_enabled ? {} : local.front_door_diagnostic_settings
   enable_telemetry    = var.enable_telemetry
