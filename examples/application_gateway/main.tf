@@ -201,13 +201,9 @@ resource "azurerm_key_vault_certificate" "appgw_self_signed" {
 module "test" {
   source = "../../"
 
-  location                    = module.resource_group.location
-  parent_id                   = module.resource_group.resource_id
+  location  = module.resource_group.location
+  parent_id = module.resource_group.resource_id
   application_gateway_enabled = true
-  application_gateway_autoscale_configuration = {
-    min_capacity = 2
-    max_capacity = 3
-  }
   application_gateway_managed_identities = {
     user_assigned_resource_ids = [module.appgw_managed_identity.resource_id]
   }
