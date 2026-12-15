@@ -88,8 +88,8 @@ locals {
     for pool in values(local.application_gateway_backend_address_pools) : {
       name = pool.name
       backend_addresses = concat(
-        [for fqdn in try(tolist(pool.fqdns), []) : { fqdn = fqdn }],
-        [for ip in try(tolist(pool.ip_addresses), []) : { ip_address = ip }]
+        [for fqdn in try(coalesce(tolist(pool.fqdns), []), []) : { fqdn = fqdn }],
+        [for ip in try(coalesce(tolist(pool.ip_addresses), []), []) : { ip_address = ip }]
       )
     }
   ]

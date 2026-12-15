@@ -13,11 +13,15 @@ try {
   $adapterLocals = Get-Content -LiteralPath $adapterLocalsPath -Raw
   $cookieMatch = [regex]::Match($adapterLocals, '(?m)^\s*cookie_based_affinity\s*=\s*(?<expr>.+)$')
   $dedicatedMatch = [regex]::Match($adapterLocals, '(?m)^\s*dedicated_backend_connection\s*=\s*(?<expr>.+)$')
-  if (-not $cookieMatch.Success -or -not $dedicatedMatch.Success) {
-    throw "Unable to locate backend settings projection expressions in locals.application_gateway.tf."
+  $poolFqdnMatch = [regex]::Match($adapterLocals, '(?m)^\s*\[for fqdn in (?<expr>.+?) : \{ fqdn = fqdn \}\],?\s*$')
+  $poolIpMatch = [regex]::Match($adapterLocals, '(?m)^\s*\[for ip in (?<expr>.+?) : \{ ip_address = ip \}\]\s*$')
+  if (-not $cookieMatch.Success -or -not $dedicatedMatch.Success -or -not $poolFqdnMatch.Success -or -not $poolIpMatch.Success) {
+    throw "Unable to locate expected Application Gateway projection expressions in locals.application_gateway.tf."
   }
   $cookieExpression = $cookieMatch.Groups["expr"].Value.Trim()
   $dedicatedExpression = $dedicatedMatch.Groups["expr"].Value.Trim()
+  $poolFqdnIteratorExpression = $poolFqdnMatch.Groups["expr"].Value.Trim()
+  $poolIpIteratorExpression = $poolIpMatch.Groups["expr"].Value.Trim()
 
   $tfConfig = @'
 terraform {
@@ -82,6 +86,23 @@ locals {
       dedicated_backend_connection = __DEDICATED_EXPRESSION__
     }
   ]
+
+  backend_pool_null_lists = {
+    sample = {
+      name         = "pool"
+      fqdns        = null
+      ip_addresses = null
+    }
+  }
+
+  converted_backend_pool_null_lists = [
+    for pool in values(local.backend_pool_null_lists) : {
+      backend_addresses = concat(
+        [for fqdn in __POOL_FQDN_ITER_EXPRESSION__ : { fqdn = fqdn }],
+        [for ip in __POOL_IP_ITER_EXPRESSION__ : { ip_address = ip }]
+      )
+    }
+  ]
 }
 '@
 
@@ -127,9 +148,18 @@ run "explicit_values_are_preserved" {
     error_message = "Explicit dedicated_backend_connection_enabled value must be preserved."
   }
 }
+
+run "backend_pool_null_lists_do_not_fail_and_map_to_empty_addresses" {
+  command = plan
+
+  assert {
+    condition     = length(local.converted_backend_pool_null_lists[0].backend_addresses) == 0
+    error_message = "Null backend pool fqdns/ip_addresses must map to an empty backend_addresses list."
+  }
+}
 '@
 
-  $tfConfig = $tfConfig.Replace("__COOKIE_EXPRESSION__", $cookieExpression).Replace("__DEDICATED_EXPRESSION__", $dedicatedExpression)
+  $tfConfig = $tfConfig.Replace("__COOKIE_EXPRESSION__", $cookieExpression).Replace("__DEDICATED_EXPRESSION__", $dedicatedExpression).Replace("__POOL_FQDN_ITER_EXPRESSION__", $poolFqdnIteratorExpression).Replace("__POOL_IP_ITER_EXPRESSION__", $poolIpIteratorExpression)
 
   Set-Content -LiteralPath (Join-Path $tempPath "main.tf") -Value (($tfConfig -replace "`r`n", "`n") + "`n")
   New-Item -ItemType Directory -Path (Join-Path $tempPath "tests/unit") -Force | Out-Null
