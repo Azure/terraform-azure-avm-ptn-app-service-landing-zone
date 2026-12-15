@@ -47,6 +47,15 @@ locals {
   private_dns_zone_storage_file_id = var.private_dns_zone_storage_file_resource_id != null ? var.private_dns_zone_storage_file_resource_id : (
     local.create_private_dns_zone_storage_file ? "${local.resource_group_id}/providers/Microsoft.Network/privateDnsZones/privatelink.file.core.windows.net" : null
   )
+  private_dns_zone_key_vault_resource_ids = var.private_dns_zone_key_vault_resource_id != null ? toset([var.private_dns_zone_key_vault_resource_id]) : (
+    local.create_private_dns_zone_key_vault ? toset(["${local.resource_group_id}/providers/Microsoft.Network/privateDnsZones/privatelink.vaultcore.azure.net"]) : toset([])
+  )
+  private_dns_zone_storage_blob_resource_ids = var.private_dns_zone_storage_blob_resource_id != null ? toset([var.private_dns_zone_storage_blob_resource_id]) : (
+    local.create_private_dns_zone_storage_blob ? toset(["${local.resource_group_id}/providers/Microsoft.Network/privateDnsZones/privatelink.blob.core.windows.net"]) : toset([])
+  )
+  private_dns_zone_storage_file_resource_ids = var.private_dns_zone_storage_file_resource_id != null ? toset([var.private_dns_zone_storage_file_resource_id]) : (
+    local.create_private_dns_zone_storage_file ? toset(["${local.resource_group_id}/providers/Microsoft.Network/privateDnsZones/privatelink.file.core.windows.net"]) : toset([])
+  )
   private_dns_zone_web_id = var.private_dns_zone_web_resource_id != null ? var.private_dns_zone_web_resource_id : (
     local.create_private_dns_zone_web ? module.private_dns_zone_web[0].resource_id : null
   )
