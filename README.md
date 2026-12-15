@@ -5353,19 +5353,19 @@ Version: 2.1.0
 
 Source: Azure/avm-res-web-serverfarm/azurerm
 
-Version: 2.0.1
+Version: 2.1.0
 
 ### <a name="module_application_gateway"></a> [application\_gateway](#module\_application\_gateway)
 
 Source: Azure/avm-res-network-applicationgateway/azurerm
 
-Version: 0.5.2
+Version: 0.6.0
 
 ### <a name="module_application_insights"></a> [application\_insights](#module\_application\_insights)
 
 Source: Azure/avm-res-insights-component/azurerm
 
-Version: 0.3.0
+Version: 0.5.0
 
 ### <a name="module_bastion_host"></a> [bastion\_host](#module\_bastion\_host)
 
@@ -5377,7 +5377,7 @@ Version: 0.10.0
 
 Source: Azure/avm-res-containerregistry-registry/azurerm
 
-Version: 0.5.1
+Version: 0.9.0
 
 ### <a name="module_front_door"></a> [front\_door](#module\_front\_door)
 
@@ -5389,13 +5389,13 @@ Version: 0.3.0
 
 Source: Azure/avm-res-keyvault-vault/azurerm
 
-Version: 0.10.2
+Version: 0.13.0
 
 ### <a name="module_log_analytics_workspace"></a> [log\_analytics\_workspace](#module\_log\_analytics\_workspace)
 
 Source: Azure/avm-res-operationalinsights-workspace/azurerm
 
-Version: 0.5.1
+Version: 0.6.0
 
 ### <a name="module_managed_instance_managed_identity"></a> [managed\_instance\_managed\_identity](#module\_managed\_instance\_managed\_identity)
 
@@ -5467,19 +5467,19 @@ Version: 0.6.0
 
 Source: Azure/avm-res-storage-storageaccount/azurerm
 
-Version: 0.6.7
+Version: 0.11.0
 
 ### <a name="module_virtual_network"></a> [virtual\_network](#module\_virtual\_network)
 
 Source: Azure/avm-res-network-virtualnetwork/azurerm
 
-Version: 0.17.1
+Version: 0.23.0
 
 ### <a name="module_web_app"></a> [web\_app](#module\_web\_app)
 
 Source: Azure/avm-res-web-site/azurerm
 
-Version: 0.21.8
+Version: 0.25.0
 
 ### <a name="module_web_app_managed_identity"></a> [web\_app\_managed\_identity](#module\_web\_app\_managed\_identity)
 
