@@ -110,22 +110,6 @@ resource "azurerm_storage_blob" "zip_deploy" {
   depends_on = [time_sleep.wait_for_storage_account]
 }
 
-data "azurerm_storage_account_blob_container_sas" "zip_deploy" {
-  connection_string = module.storage_account_zip_deploy.resource.primary_connection_string
-  container_name    = "zip-deploy"
-  expiry            = "2099-01-01T00:00:00Z"
-  start             = "2024-01-01T00:00:00Z"
-
-  permissions {
-    add    = false
-    create = false
-    delete = false
-    list   = false
-    read   = true
-    write  = false
-  }
-}
-
 # App Service Environment v3 - Windows with .NET 10
 # ASE provides a fully isolated, dedicated hosting environment.
 # The App Service Plan SKU is automatically set to Isolated v2 tier.
@@ -142,7 +126,7 @@ module "test" {
   log_analytics_workspace_internet_query_enabled = true
   web_apps = {
     app1 = {
-      zip_deploy_file = nonsensitive("${azurerm_storage_blob.zip_deploy.url}${data.azurerm_storage_account_blob_container_sas.zip_deploy.sas}")
+      zip_deploy_file = azurerm_storage_blob.zip_deploy.url
       app_settings = {
         SCM_DO_BUILD_DURING_DEPLOYMENT = "true"
       }

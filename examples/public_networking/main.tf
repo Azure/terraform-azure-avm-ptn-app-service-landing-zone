@@ -110,22 +110,6 @@ resource "azurerm_storage_blob" "zip_deploy" {
   depends_on = [time_sleep.wait_for_storage_account]
 }
 
-data "azurerm_storage_account_blob_container_sas" "zip_deploy" {
-  connection_string = module.storage_account_zip_deploy.resource.primary_connection_string
-  container_name    = "zip-deploy"
-  expiry            = "2099-01-01T00:00:00Z"
-  start             = "2024-01-01T00:00:00Z"
-
-  permissions {
-    add    = false
-    create = false
-    delete = false
-    list   = false
-    read   = true
-    write  = false
-  }
-}
-
 # Public networking - no VNet, no private endpoints, no Front Door
 module "test" {
   source = "../../"
@@ -140,7 +124,7 @@ module "test" {
   web_apps = {
     app1 = {
       public_network_access_enabled = true
-      zip_deploy_file               = nonsensitive("${azurerm_storage_blob.zip_deploy.url}${data.azurerm_storage_account_blob_container_sas.zip_deploy.sas}")
+      zip_deploy_file               = azurerm_storage_blob.zip_deploy.url
       app_settings = {
         SCM_DO_BUILD_DURING_DEPLOYMENT = "true"
       }

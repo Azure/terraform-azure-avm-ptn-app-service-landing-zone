@@ -138,22 +138,6 @@ resource "azurerm_storage_blob" "zip_deploy" {
   depends_on = [time_sleep.wait_for_storage_account]
 }
 
-data "azurerm_storage_account_blob_container_sas" "zip_deploy" {
-  connection_string = module.storage_account_zip_deploy.resource.primary_connection_string
-  container_name    = "zip-deploy"
-  expiry            = "2099-01-01T00:00:00Z"
-  start             = "2024-01-01T00:00:00Z"
-
-  permissions {
-    add    = false
-    create = false
-    delete = false
-    list   = false
-    read   = true
-    write  = false
-  }
-}
-
 # App Service Managed Instance (WindowsManagedInstance)
 # Deploys apps on dedicated, VNet-integrated Windows instances with support for
 # install scripts, registry adapters, storage mounts, and RDP access.
@@ -242,7 +226,7 @@ module "test" {
   # Web apps
   web_apps = {
     app1 = {
-      zip_deploy_file = nonsensitive("${azurerm_storage_blob.zip_deploy.url}${data.azurerm_storage_account_blob_container_sas.zip_deploy.sas}")
+      zip_deploy_file = azurerm_storage_blob.zip_deploy.url
       app_settings = {
         SCM_DO_BUILD_DURING_DEPLOYMENT = "true"
       }
@@ -311,7 +295,6 @@ The following resources are used by this module:
 - [archive_file.scripts](https://registry.terraform.io/providers/hashicorp/archive/latest/docs/data-sources/file) (data source)
 - [azapi_client_config.this](https://registry.terraform.io/providers/Azure/azapi/latest/docs/data-sources/client_config) (data source)
 - [azurerm_client_config.current](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/data-sources/client_config) (data source)
-- [azurerm_storage_account_blob_container_sas.zip_deploy](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/data-sources/storage_account_blob_container_sas) (data source)
 
 <!-- markdownlint-disable MD013 -->
 ## Required Inputs
