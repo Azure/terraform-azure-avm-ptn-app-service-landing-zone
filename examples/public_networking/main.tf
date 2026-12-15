@@ -49,7 +49,7 @@ module "naming" {
 
 module "resource_group" {
   source  = "Azure/avm-res-resources-resourcegroup/azurerm"
-  version = "0.2.2"
+  version = "0.5.0"
 
   location         = local.azure_regions[random_integer.region_index.result]
   name             = "${module.naming.resource_group.name_unique}-public-networking"
@@ -124,7 +124,7 @@ module "test" {
   web_apps = {
     app1 = {
       public_network_access_enabled = true
-      zip_deploy_file               = azurerm_storage_blob.zip_deploy.url
+      zip_deploy_file               = null
       app_settings = {
         SCM_DO_BUILD_DURING_DEPLOYMENT = "true"
       }
