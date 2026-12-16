@@ -19,11 +19,6 @@ terraform {
       source  = "hashicorp/azurerm"
       version = "~> 4.0"
     }
-    # tflint-ignore: terraform_unused_required_providers
-    modtm = {
-      source  = "registry.terraform.io/azure/modtm"
-      version = "~> 0.3"
-    }
     random = {
       source  = "hashicorp/random"
       version = "~> 3.5"
@@ -63,7 +58,7 @@ module "naming" {
 
 module "resource_group" {
   source  = "Azure/avm-res-resources-resourcegroup/azurerm"
-  version = "0.2.2"
+  version = "0.5.0"
 
   location         = local.azure_regions[random_integer.region_index.result]
   name             = "${module.naming.resource_group.name_unique}-asp-windows"
@@ -77,11 +72,11 @@ module "resource_group" {
 
 module "storage_account_zip_deploy" {
   source  = "Azure/avm-res-storage-storageaccount/azurerm"
-  version = "0.6.7"
+  version = "0.11.0"
 
   location                 = module.resource_group.location
   name                     = "${module.naming.storage_account.name_unique}test001"
-  resource_group_name      = module.resource_group.name
+  parent_id                = module.resource_group.resource_id
   account_replication_type = "ZRS"
   account_tier             = "Standard"
   containers = {
@@ -124,22 +119,6 @@ resource "azurerm_storage_blob" "zip_deploy" {
   depends_on = [time_sleep.wait_for_storage_account]
 }
 
-data "azurerm_storage_account_blob_container_sas" "zip_deploy" {
-  connection_string = module.storage_account_zip_deploy.resource.primary_connection_string
-  container_name    = "zip-deploy"
-  expiry            = "2099-01-01T00:00:00Z"
-  start             = "2024-01-01T00:00:00Z"
-
-  permissions {
-    add    = false
-    create = false
-    delete = false
-    list   = false
-    read   = true
-    write  = false
-  }
-}
-
 # App Service Plan - Windows with .NET 10 and zip deploy
 module "test" {
   source = "../../"
@@ -151,7 +130,7 @@ module "test" {
   log_analytics_workspace_internet_query_enabled = true
   web_apps = {
     app1 = {
-      zip_deploy_file = nonsensitive("${azurerm_storage_blob.zip_deploy.url}${data.azurerm_storage_account_blob_container_sas.zip_deploy.sas}")
+      zip_deploy_file = null
       app_settings = {
         SCM_DO_BUILD_DURING_DEPLOYMENT = "true"
       }
@@ -203,8 +182,6 @@ The following requirements are needed by this module:
 
 - <a name="requirement_azurerm"></a> [azurerm](#requirement\_azurerm) (~> 4.0)
 
-- <a name="requirement_modtm"></a> [modtm](#requirement\_modtm) (~> 0.3)
-
 - <a name="requirement_random"></a> [random](#requirement\_random) (~> 3.5)
 
 - <a name="requirement_time"></a> [time](#requirement\_time) (~> 0.9)
@@ -217,7 +194,6 @@ The following resources are used by this module:
 - [random_integer.region_index](https://registry.terraform.io/providers/hashicorp/random/latest/docs/resources/integer) (resource)
 - [time_sleep.wait_for_storage_account](https://registry.terraform.io/providers/hashicorp/time/latest/docs/resources/sleep) (resource)
 - [azurerm_client_config.current](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/data-sources/client_config) (data source)
-- [azurerm_storage_account_blob_container_sas.zip_deploy](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/data-sources/storage_account_blob_container_sas) (data source)
 
 <!-- markdownlint-disable MD013 -->
 ## Required Inputs
@@ -256,13 +232,13 @@ Version: 0.2.0
 
 Source: Azure/avm-res-resources-resourcegroup/azurerm
 
-Version: 0.2.2
+Version: 0.5.0
 
 ### <a name="module_storage_account_zip_deploy"></a> [storage\_account\_zip\_deploy](#module\_storage\_account\_zip\_deploy)
 
 Source: Azure/avm-res-storage-storageaccount/azurerm
 
-Version: 0.6.7
+Version: 0.11.0
 
 ### <a name="module_test"></a> [test](#module\_test)
 

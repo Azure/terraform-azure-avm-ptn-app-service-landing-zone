@@ -10,11 +10,6 @@ terraform {
       source  = "hashicorp/azurerm"
       version = "~> 4.0"
     }
-    # tflint-ignore: terraform_unused_required_providers
-    modtm = {
-      source  = "registry.terraform.io/azure/modtm"
-      version = "~> 0.3"
-    }
     random = {
       source  = "hashicorp/random"
       version = "~> 3.5"
@@ -54,7 +49,7 @@ module "naming" {
 
 module "resource_group" {
   source  = "Azure/avm-res-resources-resourcegroup/azurerm"
-  version = "0.2.2"
+  version = "0.5.0"
 
   location         = local.azure_regions[random_integer.region_index.result]
   name             = "${module.naming.resource_group.name_unique}-byo-asp-linux"
@@ -64,7 +59,7 @@ module "resource_group" {
 # Virtual Network with subnets
 module "virtual_network" {
   source  = "Azure/avm-res-network-virtualnetwork/azurerm"
-  version = "0.17.1"
+  version = "0.23.0"
 
   location         = module.resource_group.location
   parent_id        = module.resource_group.resource_id
@@ -95,7 +90,7 @@ module "virtual_network" {
 # App Service Plan
 module "app_service_plan" {
   source  = "Azure/avm-res-web-serverfarm/azurerm"
-  version = "2.0.1"
+  version = "2.1.0"
 
   location               = module.resource_group.location
   name                   = module.naming.app_service_plan.name_unique
@@ -131,11 +126,11 @@ module "private_dns_zone_web" {
 
 module "storage_account_zip_deploy" {
   source  = "Azure/avm-res-storage-storageaccount/azurerm"
-  version = "0.6.7"
+  version = "0.11.0"
 
   location                 = module.resource_group.location
   name                     = "${module.naming.storage_account.name_unique}test001"
-  resource_group_name      = module.resource_group.name
+  parent_id                = module.resource_group.resource_id
   account_replication_type = "ZRS"
   account_tier             = "Standard"
   containers = {
@@ -178,22 +173,6 @@ resource "azurerm_storage_blob" "zip_deploy" {
   depends_on = [time_sleep.wait_for_storage_account]
 }
 
-data "azurerm_storage_account_blob_container_sas" "zip_deploy" {
-  connection_string = module.storage_account_zip_deploy.resource.primary_connection_string
-  container_name    = "zip-deploy"
-  expiry            = "2099-01-01T00:00:00Z"
-  start             = "2024-01-01T00:00:00Z"
-
-  permissions {
-    add    = false
-    create = false
-    delete = false
-    list   = false
-    read   = true
-    write  = false
-  }
-}
-
 # --- Module deployment using BYO resources ---
 
 module "test" {
@@ -218,7 +197,7 @@ module "test" {
   virtual_network_resource_id = module.virtual_network.resource_id
   web_apps = {
     app1 = {
-      zip_deploy_file = nonsensitive("${azurerm_storage_blob.zip_deploy.url}${data.azurerm_storage_account_blob_container_sas.zip_deploy.sas}")
+      zip_deploy_file = null
       app_settings = {
         SCM_DO_BUILD_DURING_DEPLOYMENT = "true"
       }

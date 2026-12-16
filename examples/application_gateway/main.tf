@@ -10,11 +10,6 @@ terraform {
       source  = "hashicorp/azurerm"
       version = "~> 4.0"
     }
-    # tflint-ignore: terraform_unused_required_providers
-    modtm = {
-      source  = "registry.terraform.io/azure/modtm"
-      version = "~> 0.3"
-    }
     random = {
       source  = "hashicorp/random"
       version = "~> 3.5"
@@ -54,7 +49,7 @@ module "naming" {
 
 module "resource_group" {
   source  = "Azure/avm-res-resources-resourcegroup/azurerm"
-  version = "0.2.2"
+  version = "0.5.0"
 
   location         = local.azure_regions[random_integer.region_index.result]
   name             = "${module.naming.resource_group.name_unique}-appgw"
@@ -68,11 +63,11 @@ module "resource_group" {
 
 module "storage_account_zip_deploy" {
   source  = "Azure/avm-res-storage-storageaccount/azurerm"
-  version = "0.6.7"
+  version = "0.11.0"
 
   location                 = module.resource_group.location
   name                     = "${module.naming.storage_account.name_unique}test001"
-  resource_group_name      = module.resource_group.name
+  parent_id                = module.resource_group.resource_id
   account_replication_type = "ZRS"
   account_tier             = "Standard"
   containers = {
@@ -115,22 +110,6 @@ resource "azurerm_storage_blob" "zip_deploy" {
   depends_on = [time_sleep.wait_for_storage_account]
 }
 
-data "azurerm_storage_account_blob_container_sas" "zip_deploy" {
-  connection_string = module.storage_account_zip_deploy.resource.primary_connection_string
-  container_name    = "zip-deploy"
-  expiry            = "2099-01-01T00:00:00Z"
-  start             = "2024-01-01T00:00:00Z"
-
-  permissions {
-    add    = false
-    create = false
-    delete = false
-    list   = false
-    read   = true
-    write  = false
-  }
-}
-
 # ------------------------------------------------------------------
 # Key Vault + self-signed TLS certificate for Application Gateway HTTPS.
 # In production, replace with a real certificate.
@@ -152,13 +131,13 @@ module "appgw_managed_identity" {
 
 module "appgw_key_vault" {
   source  = "Azure/avm-res-keyvault-vault/azurerm"
-  version = "0.10.2"
+  version = "0.13.0"
 
-  location            = module.resource_group.location
-  name                = "kv-agw-${module.naming.key_vault.name_unique}"
-  resource_group_name = module.resource_group.name
-  tenant_id           = data.azurerm_client_config.current.tenant_id
-  enable_telemetry    = var.enable_telemetry
+  location         = module.resource_group.location
+  name             = "kv-agw-${module.naming.key_vault.name_unique}"
+  parent_id        = module.resource_group.resource_id
+  tenant_id        = data.azurerm_client_config.current.tenant_id
+  enable_telemetry = var.enable_telemetry
   network_acls = {
     bypass         = "AzureServices"
     default_action = "Allow"
@@ -240,7 +219,7 @@ module "test" {
   log_analytics_workspace_internet_query_enabled = true
   web_apps = {
     app1 = {
-      zip_deploy_file = nonsensitive("${azurerm_storage_blob.zip_deploy.url}${data.azurerm_storage_account_blob_container_sas.zip_deploy.sas}")
+      zip_deploy_file = null
       app_settings = {
         SCM_DO_BUILD_DURING_DEPLOYMENT = "true"
       }

@@ -79,7 +79,7 @@ output "container_registry_id" {
 
 output "container_registry_login_server" {
   description = "The login server URL of the Container Registry."
-  value       = local.container_registry_effectively_enabled ? module.container_registry[0].resource.login_server : null
+  value       = local.container_registry_effectively_enabled ? try(module.container_registry[0].resource.login_server, module.container_registry[0].login_server, null) : null
 }
 
 output "container_registry_name" {
