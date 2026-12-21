@@ -53,7 +53,7 @@ resource "random_integer" "region_index" {
 
 module "naming" {
   source  = "Azure/avm-utl-naming/azure"
-  version = "0.2.0"
+  version = "0.3.0"
 }
 
 module "resource_group" {
@@ -72,7 +72,7 @@ module "resource_group" {
 
 module "storage_account_zip_deploy" {
   source  = "Azure/avm-res-storage-storageaccount/azurerm"
-  version = "0.11.0"
+  version = "0.11.2"
 
   location                 = module.resource_group.location
   name                     = "${module.naming.storage_account.name_unique}test001"
@@ -140,7 +140,7 @@ module "appgw_managed_identity" {
 
 module "appgw_key_vault" {
   source  = "Azure/avm-res-keyvault-vault/azurerm"
-  version = "0.13.0"
+  version = "0.13.2"
 
   location         = module.resource_group.location
   name             = "kv-agw-${module.naming.key_vault.name_unique}"
@@ -329,7 +329,7 @@ The following Modules are called:
 
 Source: Azure/avm-res-keyvault-vault/azurerm
 
-Version: 0.13.0
+Version: 0.13.2
 
 ### <a name="module_appgw_managed_identity"></a> [appgw\_managed\_identity](#module\_appgw\_managed\_identity)
 
@@ -341,7 +341,7 @@ Version: 0.6.0
 
 Source: Azure/avm-utl-naming/azure
 
-Version: 0.2.0
+Version: 0.3.0
 
 ### <a name="module_resource_group"></a> [resource\_group](#module\_resource\_group)
 
@@ -353,7 +353,7 @@ Version: 0.5.0
 
 Source: Azure/avm-res-storage-storageaccount/azurerm
 
-Version: 0.11.0
+Version: 0.11.2
 
 ### <a name="module_test"></a> [test](#module\_test)
 

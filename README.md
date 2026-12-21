@@ -5341,7 +5341,7 @@ The following Modules are called:
 
 Source: Azure/avm-res-network-routetable/azurerm
 
-Version: 0.6.0
+Version: 0.7.0
 
 ### <a name="module_app_service_environment"></a> [app\_service\_environment](#module\_app\_service\_environment)
 
@@ -5371,7 +5371,7 @@ Version: 0.5.0
 
 Source: Azure/avm-res-network-bastionhost/azurerm
 
-Version: 0.10.0
+Version: 0.11.0
 
 ### <a name="module_container_registry"></a> [container\_registry](#module\_container\_registry)
 
@@ -5383,19 +5383,19 @@ Version: 0.9.0
 
 Source: Azure/avm-res-cdn-profile/azurerm
 
-Version: 0.3.0
+Version: 0.3.1
 
 ### <a name="module_key_vault"></a> [key\_vault](#module\_key\_vault)
 
 Source: Azure/avm-res-keyvault-vault/azurerm
 
-Version: 0.13.0
+Version: 0.13.2
 
 ### <a name="module_log_analytics_workspace"></a> [log\_analytics\_workspace](#module\_log\_analytics\_workspace)
 
 Source: Azure/avm-res-operationalinsights-workspace/azurerm
 
-Version: 0.6.0
+Version: 0.8.0
 
 ### <a name="module_managed_instance_managed_identity"></a> [managed\_instance\_managed\_identity](#module\_managed\_instance\_managed\_identity)
 
@@ -5467,7 +5467,7 @@ Version: 0.6.0
 
 Source: Azure/avm-res-storage-storageaccount/azurerm
 
-Version: 0.11.0
+Version: 0.11.2
 
 ### <a name="module_virtual_network"></a> [virtual\_network](#module\_virtual\_network)
 
@@ -5479,7 +5479,7 @@ Version: 0.23.0
 
 Source: Azure/avm-res-web-site/azurerm
 
-Version: 0.25.0
+Version: 0.25.1
 
 ### <a name="module_web_app_managed_identity"></a> [web\_app\_managed\_identity](#module\_web\_app\_managed\_identity)
 
