@@ -64,7 +64,7 @@ resource "random_integer" "region_index" {
 
 module "naming" {
   source  = "Azure/avm-utl-naming/azure"
-  version = "0.2.0"
+  version = "0.3.0"
 }
 
 module "resource_group" {
@@ -91,7 +91,7 @@ data "archive_file" "scripts" {
 
 module "storage_account_zip_deploy" {
   source  = "Azure/avm-res-storage-storageaccount/azurerm"
-  version = "0.11.0"
+  version = "0.11.2"
 
   location                 = module.resource_group.location
   name                     = "${module.naming.storage_account.name_unique}test001"
@@ -327,7 +327,7 @@ The following Modules are called:
 
 Source: Azure/avm-utl-naming/azure
 
-Version: 0.2.0
+Version: 0.3.0
 
 ### <a name="module_resource_group"></a> [resource\_group](#module\_resource\_group)
 
@@ -339,7 +339,7 @@ Version: 0.5.0
 
 Source: Azure/avm-res-storage-storageaccount/azurerm
 
-Version: 0.11.0
+Version: 0.11.2
 
 ### <a name="module_test"></a> [test](#module\_test)
 

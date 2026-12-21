@@ -1,6 +1,6 @@
 module "storage_account" {
   source  = "Azure/avm-res-storage-storageaccount/azurerm"
-  version = "0.11.0"
+  version = "0.11.2"
   count   = var.storage_account_enabled || local.managed_instance_storage_account_needed ? 1 : 0
 
   location                            = var.location

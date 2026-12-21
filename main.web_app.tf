@@ -1,6 +1,6 @@
 module "web_app" {
   source   = "Azure/avm-res-web-site/azurerm"
-  version  = "0.25.0"
+  version  = "0.25.1"
   for_each = var.web_apps
 
   # Required
